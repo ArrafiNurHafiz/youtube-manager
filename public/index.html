@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Multi-Channel Manager</title>
+    <meta name="description"
+        content="Dashboard profesional untuk mengelola multiple YouTube channels dengan fitur upload dan monitoring">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▶️</text></svg>">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
+                    <span>YT Manager</span>
+                </a>
+            </div>
+
+            <div class="channel-list">
+                <div class="channel-list-header">
+                    <h3>Channels</h3>
+                    <button class="add-channel-btn" id="addChannelBtn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path
+                                d="M8 0a1 1 0 011 1v6h6a1 1 0 110 2H9v6a1 1 0 11-2 0V9H1a1 1 0 010-2h6V1a1 1 0 011-1z" />
+                        </svg>
+                        Tambah
+                    </button>
+                </div>
+                <div id="channelList" class="channels">
+                    <!-- Channels will be dynamically loaded here -->
+                    <div class="empty-state">
+                        <p>Belum ada channel.</p>
+                        <p class="text-muted">Klik "Tambah" untuk memulai</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="header-subtitle" id="pageSubtitle">Kelola semua channel YouTube Anda dari satu tempat</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="uploadVideoBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M10 0a1.5 1.5 0 011.5 1.5v8h2.793l-4.146 4.146a.5.5 0 01-.707 0L5.293 9.5H8.5v-8A1.5 1.5 0 0110 0z" />
+                            <path
+                                d="M0 15.5A1.5 1.5 0 011.5 14h17a1.5 1.5 0 011.5 1.5v3a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 010 18.5v-3z" />
+                        </svg>
+                        Upload Video
+                    </button>
+                </div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-view="dashboard">Dashboard</button>
+                <button class="nav-tab" data-view="videos">Semua Video</button>
+                <button class="nav-tab" data-view="analytics">Analytics</button>
+                <button class="nav-tab" data-view="uploads">Upload Queue</button>
+            </nav>
+
+            <!-- Views -->
+            <div id="viewContainer">
+                <!-- Dashboard View -->
+                <div id="dashboardView" class="view active">
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats will be loaded dynamically -->
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Video Terbaru</h2>
+                        </div>
+                        <div class="video-grid" id="recentVideos">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Videos View -->
+                <div id="videosView" class="view hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Semua Video</h2>
+                            <div>
+                                <select class="form-select" id="videoChannelFilter"
+                                    style="width: auto; display: inline-block;">
+                                    <option value="">Semua Channel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="video-grid" id="allVideos">
+                            <!-- Videos will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div id="analyticsView" class="view hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Channel Analytics</h2>
+                        </div>
+                        <div id="analyticsContent">
+                            <!-- Analytics charts will be here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Queue View -->
+                <div id="uploadsView" class="view hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Upload Queue</h2>
+                        </div>
+                        <div id="uploadQueue">
+                            <!-- Upload queue items will be here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Upload Video</h2>
+                <button class="modal-close" id="closeUploadModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label class="form-label">Pilih Channel</label>
+                        <select class="form-select" id="uploadChannelSelect" required>
+                            <option value="">-- Pilih Channel --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">File Video</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
+                                    <path d="M14 2v6h6" />
+                                    <path d="M12 18v-6" />
+                                    <path d="M9 15l3-3 3 3" />
+                                </svg>
+                            </div>
+                            <p class="upload-text">Drag & drop video atau klik untuk memilih</p>
+                            <p class="upload-hint">Format: MP4, AVI, MOV, WebM (Max 256GB)</p>
+                            <input type="file" id="videoFileInput" accept="video/*" style="display: none;">
+                        </div>
+                        <div id="filePreview" class="hidden mt-2">
+                            <p><strong>File:</strong> <span id="fileName"></span></p>
+                            <p><strong>Size:</strong> <span id="fileSize"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="videoTitle">Judul Video</label>
+                        <input type="text" class="form-input" id="videoTitle" required maxlength="100"
+                            placeholder="Judul video Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="videoDescription">Deskripsi</label>
+                        <textarea class="form-textarea" id="videoDescription"
+                            placeholder="Ceritakan tentang video Anda..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="videoTags">Tags (pisahkan dengan koma)</label>
+                        <input type="text" class="form-input" id="videoTags" placeholder="tag1, tag2, tag3">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="videoCategory">Kategori</label>
+                        <select class="form-select" id="videoCategory">
+                            <option value="22">People & Blogs</option>
+                            <option value="1">Film & Animation</option>
+                            <option value="2">Autos & Vehicles</option>
+                            <option value="10">Music</option>
+                            <option value="15">Pets & Animals</option>
+                            <option value="17">Sports</option>
+                            <option value="19">Travel & Events</option>
+                            <option value="20">Gaming</option>
+                            <option value="23">Comedy</option>
+                            <option value="24">Entertainment</option>
+                            <option value="25">News & Politics</option>
+                            <option value="26">Howto & Style</option>
+                            <option value="27">Education</option>
+                            <option value="28">Science & Technology</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="videoPrivacy">Privacy</label>
+                        <select class="form-select" id="videoPrivacy">
+                            <option value="private">Private</option>
+                            <option value="unlisted">Unlisted</option>
+                            <option value="public">Public</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 0a1.5 1.5 0 011.5 1.5v8h2.793l-4.146 4.146a.5.5 0 01-.707 0L5.293 9.5H8.5v-8A1.5 1.5 0 0110 0z" />
+                            </svg>
+                            Mulai Upload
+                        </button>
+                    </div>
+                </form>
+
+                <div id="uploadProgress" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label">Upload Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center mt-1" id="progressText">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/upload.js"></script>
+    <script src="/js/analytics.js"></script>
+    <script src="/js/videos.js"></script>
+</body>
+
+</html>
